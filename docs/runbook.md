@@ -43,7 +43,7 @@ Useful sections:
 python -m pytest
 ```
 
-`tests/test_regression.py` expects a generated simulation trace. If it fails because `runs/` is missing, run the dry-run simulation first and then rerun the tests.
+The regression test creates its own dry-run trace in a temporary directory and validates the persisted JSON artifact, so no pre-existing file under `runs/` is required.
 
 ## Configuration
 

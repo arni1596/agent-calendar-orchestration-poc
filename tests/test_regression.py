@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from datetime import datetime
 
 from dateutil import tz
 
 from src.config import settings
+from src.simulate import run_simulation
 
 
 def _parse_dt(s: str) -> datetime:
@@ -25,18 +25,19 @@ def _in_lunch(local: datetime) -> bool:
     return settings.avoid_lunch_start <= local.hour < settings.avoid_lunch_end
 
 
-def _load_latest_sim_trace() -> dict:
-    runs = Path("runs")
-    assert runs.exists(), "runs/ folder missing. Run `python -m src.app simulate --dry-run` first."
+def test_simulation_trace_invariants(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
 
-    sim_files = sorted(runs.glob("sim_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
-    assert sim_files, "No sim traces found. Run `python -m src.app simulate --dry-run` first."
+    trace = run_simulation(
+        goal="Schedule a 30-minute interview preparation block this week.",
+        dry_run=True,
+    )
 
-    return json.loads(sim_files[0].read_text(encoding="utf-8"))
+    trace_path = tmp_path / "runs" / f"{trace['request_id']}.json"
+    assert trace_path.exists()
 
-
-def test_simulation_trace_invariants():
-    trace = _load_latest_sim_trace()
+    persisted_trace = json.loads(trace_path.read_text(encoding="utf-8"))
+    assert persisted_trace == trace
 
     assert trace.get("mode") == "simulate"
     assert "decision_explanation" in trace

@@ -62,7 +62,7 @@ Run tests:
 python -m pytest
 ```
 
-`tests/test_regression.py` expects at least one simulation trace in `runs/`. If the trace is missing, run the simulation command first and then rerun the test suite.
+The regression test creates and validates its own simulation trace in a temporary directory, so the test suite does not require a pre-existing `runs/` artifact.
 
 ## Workflow
 
@@ -101,7 +101,7 @@ flowchart LR
 | `src/tools/mock_calendar.py` | Deterministic mock calendar adapter |
 | `src/tools/google_calendar.py` | Reserved for a possible future calendar adapter |
 | `tests/` | Rule tests and trace invariant tests |
-| `docs/` | Architecture, runbook, failure notes, and portfolio notes |
+| `docs/` | Architecture, runbook, and failure notes |
 
 ## Example Trace
 
@@ -215,15 +215,3 @@ Not implemented:
 - full natural-language parsing
 - production deployment
 - multi-user support
-
-## Portfolio Notes
-
-Recommended GitHub About description:
-
-> Policy-driven calendar scheduling PoC with configurable business rules, conflict detection, dry-run previews, diagnostics, and auditable execution traces.
-
-Suggested GitHub topics:
-
-`python` `calendar` `scheduling` `workflow-automation` `business-rules` `dry-run` `diagnostics` `process-automation` `pytest` `pydantic`
-
-Resume bullets and interview notes are available in `docs/portfolio_notes.md`.
