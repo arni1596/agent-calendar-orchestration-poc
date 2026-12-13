@@ -1,6 +1,10 @@
 # Policy-Driven Calendar Orchestration PoC
 
-A Python proof of concept that converts a scheduling request into a conflict-aware calendar recommendation using configurable business rules, dry-run simulation, diagnostics, and deterministic slot selection.
+![Calendar policy dry run with a 45-minute meeting, five hours of notice, and a 2:30 PM recommendation](assets/editorial-cover.png)
+
+How can a scheduling recommendation show its work? This Python proof of concept checks notice, work hours, and conflicts, then records which candidate it selected and why. The public dry run executes the original rules against a synthetic calendar.
+
+[Portfolio exhibit](https://arni1596.github.io/projects/calendar/)
 
 ## Project Overview
 
