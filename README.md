@@ -25,6 +25,12 @@ This proof of concept focuses on that decision process: configuration, conflict 
 - JSON execution traces with policy, result, diagnostics, and timing metrics.
 - Automated tests for scheduling rules and trace invariants.
 
+## Try the scheduling rules
+
+[Open the browser dry run](https://arni1596.github.io/projects/calendar/), choose a duration and minimum notice, then show the decision trace. With a 45-minute meeting, five hours of notice and the two sample busy blocks, the first available start is 2:30 PM Chicago time. Select Saturday to see every start rejected by the weekday rule.
+
+The public demo executes the original [Python rules](src/orchestration/rules.py) in a worker with synthetic inputs. It does not connect to Google Calendar. Review the [rule tests](tests/test_rules.py) and [regression tests](tests/test_regression.py) for the source-level checks.
+
 ## Demo
 
 Run a dry-run simulation:
