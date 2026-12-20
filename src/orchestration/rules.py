@@ -35,13 +35,17 @@ def generate_candidate_slots(
         local = cursor.astimezone(local_tz)
 
         if local.weekday() < 5:  # Mon–Fri only
-            in_work = policy.work_start_hour <= local.hour < policy.work_end_hour
-            in_lunch = policy.avoid_lunch_start <= local.hour < policy.avoid_lunch_end
+            end = cursor + dur
+            local_end = end.astimezone(local_tz)
+            opened = local.replace(hour=policy.work_start_hour, minute=0, second=0, microsecond=0)
+            closed = local.replace(hour=policy.work_end_hour, minute=0, second=0, microsecond=0)
+            lunch_start = local.replace(hour=policy.avoid_lunch_start, minute=0, second=0, microsecond=0)
+            lunch_end = local.replace(hour=policy.avoid_lunch_end, minute=0, second=0, microsecond=0)
+            in_work = opened <= local < local_end <= closed
+            in_lunch = overlaps(local, local_end, lunch_start, lunch_end)
 
-            if in_work and not in_lunch and cursor >= min_start:
-                s = cursor
-                e = cursor + dur
-                candidates.append((s, e, "Meets work-hours + notice-period + no-lunch constraints"))
+            if in_work and not in_lunch and cursor >= min_start and end <= window_end:
+                candidates.append((cursor, end, "Meets work-hours + notice-period + no-lunch constraints"))
 
         cursor += step
 
