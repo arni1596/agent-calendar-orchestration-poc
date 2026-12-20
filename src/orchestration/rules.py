@@ -23,6 +23,13 @@ def generate_candidate_slots(
     if not local_tz:
         raise ValueError(f"Invalid timezone: {policy.timezone}")
 
+    if policy.slot_step_min <= 0 or policy.duration_min <= 0:
+        raise ValueError("slot step and duration must be positive")
+    if not 0 <= policy.work_start_hour < policy.work_end_hour <= 24:
+        raise ValueError("invalid work-hour bounds")
+    if not 0 <= policy.avoid_lunch_start <= policy.avoid_lunch_end <= 24:
+        raise ValueError("invalid lunch-hour bounds")
+
     min_start = now + timedelta(hours=policy.min_notice_hours)
 
     candidates: List[Tuple[datetime, datetime, str]] = []
@@ -37,10 +44,11 @@ def generate_candidate_slots(
         if local.weekday() < 5:  # Mon–Fri only
             end = cursor + dur
             local_end = end.astimezone(local_tz)
-            opened = local.replace(hour=policy.work_start_hour, minute=0, second=0, microsecond=0)
-            closed = local.replace(hour=policy.work_end_hour, minute=0, second=0, microsecond=0)
-            lunch_start = local.replace(hour=policy.avoid_lunch_start, minute=0, second=0, microsecond=0)
-            lunch_end = local.replace(hour=policy.avoid_lunch_end, minute=0, second=0, microsecond=0)
+            midnight = local.replace(hour=0, minute=0, second=0, microsecond=0)
+            opened = midnight + timedelta(hours=policy.work_start_hour)
+            closed = midnight + timedelta(hours=policy.work_end_hour)
+            lunch_start = midnight + timedelta(hours=policy.avoid_lunch_start)
+            lunch_end = midnight + timedelta(hours=policy.avoid_lunch_end)
             in_work = opened <= local < local_end <= closed
             in_lunch = overlaps(local, local_end, lunch_start, lunch_end)
 
