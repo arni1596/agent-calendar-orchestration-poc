@@ -7,11 +7,6 @@ from typing import Any, Dict, List
 
 @dataclass
 class MockCalendarClient:
-    """
-    Deterministic mock calendar client.
-    Returns repeatable busy blocks as Google-like event items with start/end dateTime.
-    """
-
     timezone: str = "America/Chicago"
 
     def list_events(self, calendar_id: str, time_min: str, time_max: str) -> List[Dict[str, Any]]:
@@ -21,8 +16,6 @@ class MockCalendarClient:
         items: List[Dict[str, Any]] = []
         day = start
 
-        # Deterministic busy blocks:
-        # - Busy 10:00-10:30 and 15:00-15:45 each day in the window (if within range)
         while day < end:
             s1 = day.replace(hour=10, minute=0, second=0, microsecond=0)
             e1 = s1 + timedelta(minutes=30)

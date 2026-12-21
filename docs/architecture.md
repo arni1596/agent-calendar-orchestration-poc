@@ -28,7 +28,7 @@ flowchart LR
 
 ## Current Integration Boundary
 
-The current working adapter is `MockCalendarClient`. `src/tools/google_calendar.py` exists as a possible future adapter location, but live calendar account behavior is not implemented in this repository.
+The working adapter is `MockCalendarClient`. Live calendar account access is not implemented.
 
 ## Decision Rule
 

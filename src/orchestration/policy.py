@@ -5,10 +5,6 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class SchedulingPolicy:
-    """
-    Scheduling rules are kept separate from execution so the engine can make
-    repeatable, explainable decisions.
-    """
     timezone: str
     work_start_hour: int
     work_end_hour: int

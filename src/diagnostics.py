@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 
@@ -30,7 +30,7 @@ class Diagnostics:
     def _add(self, level: str, code: str, message: str, details: Dict[str, Any]) -> None:
         self.events.append(
             DiagnosticEvent(
-                ts=datetime.utcnow().isoformat() + "Z",
+                ts=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
                 level=level,
                 code=code,
                 message=message,

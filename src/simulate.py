@@ -17,10 +17,6 @@ log = structlog.get_logger()
 
 
 def run_simulation(goal: str, dry_run: bool = True) -> Dict[str, Any]:
-    """
-    Runs the engine against a deterministic mock calendar adapter.
-    Produces regression-friendly trace artifacts.
-    """
     request_id = f"sim_{uuid.uuid4()}"
 
     local_tz = tz.gettz(settings.timezone)

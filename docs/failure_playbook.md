@@ -32,13 +32,7 @@ UTC
 
 ## Regression Test Cannot Find a Trace
 
-`tests/test_regression.py` reads the latest `runs/sim_*.json` file. Run a simulation first:
-
-```bash
-python -m src.app simulate --dry-run
-```
-
-Then rerun:
+`tests/test_regression.py` writes its own trace under a temporary directory. Run:
 
 ```bash
 python -m pytest
@@ -46,7 +40,7 @@ python -m pytest
 
 ## Live Calendar Adapter Does Not Work
 
-The current repository uses `MockCalendarClient` for deterministic simulation. `src/tools/google_calendar.py` is currently empty, so a live calendar account adapter is not implemented yet.
+The current repository uses `MockCalendarClient` for simulation. A live calendar account adapter is not implemented.
 
 ## Garbled Output or Documentation Characters
 

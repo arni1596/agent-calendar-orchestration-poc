@@ -39,7 +39,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.cmd == "simulate":
-        trace = run_simulation(goal=args.goal, dry_run=True if args.dry_run else False)
+        trace = run_simulation(goal=args.goal, dry_run=bool(args.dry_run))
         print("[bold green]Simulation complete[/bold green]")
         print(f"Status: {trace['result']['status']}")
         print("Simulation trace saved to runs/<request_id>.json")

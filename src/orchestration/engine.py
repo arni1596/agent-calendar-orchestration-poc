@@ -26,17 +26,35 @@ class EngineResult:
     metrics: Dict[str, float]
 
 
+def _bound_to_datetime(bound: Any) -> datetime | None:
+    if not isinstance(bound, dict):
+        return None
+    date_time = bound.get("dateTime")
+    if date_time:
+        return datetime.fromisoformat(date_time)
+    date_only = bound.get("date")
+    if date_only:
+        local_tz = tz.gettz(settings.timezone)
+        if not local_tz:
+            raise ValueError(f"Invalid timezone: {settings.timezone}")
+        # Google all-day events use a date with an exclusive end date.
+        return datetime.fromisoformat(date_only).replace(tzinfo=local_tz)
+    return None
+
+
 def _parse_busy(events: List[Dict[str, Any]]) -> List[Tuple[datetime, datetime]]:
-    """
-    Privacy-minded parsing: we only extract busy time ranges.
-    We do not persist event titles/summaries in traces.
-    """
     busy: List[Tuple[datetime, datetime]] = []
-    for e in events:
-        s = e.get("start", {}).get("dateTime")
-        en = e.get("end", {}).get("dateTime")
-        if s and en:
-            busy.append((datetime.fromisoformat(s), datetime.fromisoformat(en)))
+    seen_ids: set[str] = set()
+    for event in events:
+        event_id = event.get("id")
+        if event_id:
+            if event_id in seen_ids:
+                continue
+            seen_ids.add(event_id)
+        start = _bound_to_datetime(event.get("start"))
+        end = _bound_to_datetime(event.get("end"))
+        if start and end and end > start:
+            busy.append((start, end))
     return busy
 
 
@@ -49,10 +67,6 @@ def run_engine(
     window_start: datetime,
     window_end: datetime,
 ) -> EngineResult:
-    """
-    Core deterministic engine shared by real and mock partner integrations.
-    Produces decision explanation + result + diagnostics + metrics.
-    """
     diag = Diagnostics()
     metrics: Dict[str, float] = {}
 

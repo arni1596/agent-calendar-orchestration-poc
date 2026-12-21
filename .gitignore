@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 .DS_Store
 src/agent_calendar_orchestration_poc.egg-info/
+*.egg-info/

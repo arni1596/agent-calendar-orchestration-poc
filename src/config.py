@@ -2,7 +2,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    # Pydantic v2+ preferred config style (removes the deprecation warning)
     model_config = SettingsConfigDict(env_file=".env")
 
     google_calendar_id: str = "primary"
